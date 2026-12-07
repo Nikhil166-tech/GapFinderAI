@@ -1,0 +1,19 @@
+# Course Syllabus: Introduction to Computer Networks & Operating Systems
+
+Unit 1: Process Management & CPU Scheduling
+- Process states and Process Control Block (PCB)
+- Context switching and thread models
+- Scheduling algorithms: FCFS, SJF, Round Robin, Priority Scheduling
+- Deadlocks: Coffman conditions, Banker's algorithm, prevention and recovery
+
+Unit 2: Memory Management & Virtual Memory
+- Contiguous allocation, paging, and segmentation
+- Page tables and Translation Lookaside Buffer (TLB)
+- Demand paging and page replacement: FIFO, LRU, Optimal
+- Thrashing and working-set model
+
+Unit 3: Computer Networks & Transport Layer
+- OSI vs TCP/IP reference models
+- TCP 3-way handshake, flow control, and congestion control (AIMD, slow start)
+- UDP header and use cases vs TCP
+- DNS resolution and HTTP/HTTPS basics

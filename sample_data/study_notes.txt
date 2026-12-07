@@ -1,0 +1,33 @@
+Unit 1: Process Management & CPU Scheduling
+
+A process is an instance of a running program with its own address space, registers, and Process Control Block (PCB). The PCB stores the process ID, program counter, CPU registers, memory limits, and scheduling state (New, Ready, Running, Waiting, Terminated).
+
+Threads inside the same process share code, data, and open files, while each thread keeps its own stack and register set. Because threads share memory, context switching between threads of the same process is faster than switching between separate processes.
+
+CPU Scheduling Algorithms:
+1. First-Come, First-Served (FCFS) schedules processes in arrival order. It is simple and non-preemptive, but can cause the convoy effect when a long CPU-bound job delays short jobs behind it.
+2. Shortest Job First (SJF) minimizes average waiting time by picking the job with the smallest next CPU burst, though exact burst lengths must be predicted.
+3. Round Robin (RR) gives each ready process a fixed time quantum q. Small q increases context-switch overhead; very large q degrades RR into FCFS.
+
+Deadlock occurs when four Coffman conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Breaking any single condition prevents deadlock. Banker's Algorithm avoids deadlock by checking if granting a resource request keeps the system in a safe state.
+
+--- Page Break ---
+
+Unit 2: Memory Management & Virtual Memory
+
+Paging divides physical memory into fixed-size frames and logical memory into equal-size pages, eliminating external fragmentation. The page table maps page numbers to frame numbers. To speed up address translation, the Translation Lookaside Buffer (TLB) caches recent page-to-frame mappings in fast associative hardware.
+
+With demand paging, a page is loaded into RAM only when referenced. Accessing a page not currently in memory triggers a page fault. When physical frames are full, a page replacement algorithm selects a victim frame:
+- FIFO evicts the oldest loaded page, but can suffer from Belady's anomaly where adding more frames increases page faults.
+- Optimal (OPT) evicts the page not used for the longest time in the future; it yields the lowest fault rate but cannot be implemented directly in real OS kernels.
+- Least Recently Used (LRU) evicts the page unused for the longest time in the past, approximating Optimal using temporal locality.
+
+Thrashing happens when a process lacks enough frames for its working set, causing constant page faults and collapsing CPU utilization.
+
+--- Page Break ---
+
+Unit 3: Computer Networks & Transport Layer
+
+The TCP/IP model organizes communication into Link, Internet, Transport, and Application layers. At the Transport layer, TCP provides reliable, ordered, byte-stream delivery, whereas UDP provides connectionless, low-overhead datagram delivery suited for DNS lookups, live video, and gaming.
+
+TCP establishes a connection using a 3-way handshake: SYN -> SYN-ACK -> ACK. To avoid overwhelming the receiver, TCP uses a sliding receive window (rwnd) for flow control. To avoid overloading the network, TCP uses congestion control (cwnd) with Slow Start (exponential growth up to ssthresh) followed by Congestion Avoidance (linear AIMD growth). Packet loss via triple duplicate ACKs triggers fast retransmit and halves cwnd.

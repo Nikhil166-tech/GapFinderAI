@@ -1,0 +1,9 @@
+Past Examination Paper — Midterm & Final Archive (2024–2025)
+
+Q1. Explain the four Coffman conditions required for a deadlock and show how Banker's Algorithm checks for a safe state.
+Q2. Compare Round Robin scheduling with Shortest Job First in terms of average waiting time and response time.
+Q3. What is Belady's anomaly in FIFO page replacement, and why does LRU not suffer from it?
+Q4. Describe how the TLB improves effective memory access time during paged address translation.
+Q5. Trace the TCP 3-way handshake and explain the difference between flow control and congestion control.
+Q6. Explain Slow Start vs Congestion Avoidance in TCP congestion control after a triple duplicate ACK.
+Q7. Why does thrashing occur when the degree of multiprogramming becomes too high, and how does the working-set model prevent it?
